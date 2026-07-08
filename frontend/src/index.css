@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --color-ig-blue: #0095f6;
+  --color-ig-blue-hover: #1877f2;
+  --color-ig-text: #262626;
+  --color-ig-text-secondary: #8e8e8e;
+  --color-ig-border: #dbdbdb;
+  --color-ig-bg: #fafafa;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen antialiased;
+    font-family: var(--font-sans);
+    color: var(--color-ig-text);
+  }
+}
+
+@layer utilities {
+  .ig-gradient-bg {
+    background: linear-gradient(
+      135deg,
+      #f77737 0%,
+      #f56040 15%,
+      #e1306c 45%,
+      #c13584 70%,
+      #833ab4 100%
+    );
+  }
+
+  .ig-story-ring {
+    background: linear-gradient(
+      45deg,
+      #f09433 0%,
+      #e6683c 25%,
+      #dc2743 50%,
+      #cc2366 75%,
+      #bc1888 100%
+    );
+    padding: 2.5px;
+    border-radius: 9999px;
+  }
+
+  .ig-card {
+    @apply rounded-lg border border-[#dbdbdb] bg-white shadow-sm;
+  }
+
+  .ig-btn-primary {
+    @apply rounded-lg bg-[#0095f6] font-semibold text-white transition-colors hover:bg-[#1877f2] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .ig-btn-secondary {
+    @apply rounded-lg border border-[#dbdbdb] bg-white font-semibold text-[#262626] transition-colors hover:bg-[#fafafa];
+  }
+
+  .ig-input {
+    @apply w-full rounded-lg border border-[#dbdbdb] bg-[#fafafa] py-3 text-[#262626] outline-none transition-colors placeholder:text-[#8e8e8e] focus:border-[#a8a8a8] focus:bg-white;
+  }
+
+  .ig-input-icon-wrap {
+    @apply flex items-center gap-3 rounded-lg border border-[#dbdbdb] bg-[#fafafa] px-3 transition-colors focus-within:border-[#a8a8a8] focus-within:bg-white;
+  }
+
+  .ig-input-icon-wrap input {
+    @apply min-w-0 flex-1 border-0 bg-transparent py-3 pr-1 text-[#262626] outline-none placeholder:text-[#8e8e8e];
+  }
+
+  .ig-gradient-text {
+    background: linear-gradient(
+      45deg,
+      #f09433,
+      #e6683c,
+      #dc2743,
+      #cc2366,
+      #bc1888
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}

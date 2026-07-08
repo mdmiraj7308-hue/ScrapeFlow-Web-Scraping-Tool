@@ -1,0 +1,15 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ENV: production
+      DATA_DIR: /data
+      CORS_ORIGINS: http://localhost:8000
+      DEBUG: "false"
+    volumes:
+      - scrape-data:/data
+
+volumes:
+  scrape-data:

@@ -1,0 +1,29 @@
+# Fly.io deployment config
+# Deploy: fly launch --no-deploy && fly volumes create scrape_data --size 1 --region iad && fly deploy
+
+app = "web-scraping-tool"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  ENV = "production"
+  DATA_DIR = "/data"
+  DEBUG = "false"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    path = "/api/health"
+    interval = "30s"
+    timeout = "5s"
+
+[mounts]
+  source = "scrape_data"
+  destination = "/data"
